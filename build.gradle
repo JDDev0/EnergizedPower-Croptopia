@@ -149,20 +149,20 @@ dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
 
     // Energized Power dependency
-    compileOnly "curse.maven:energized-power-782147:9656966"
+    compileOnly "curse.maven:energized-power-782147:10203220"
 
-    localRuntime "curse.maven:energized-power-782147:9656966"
+    localRuntime "curse.maven:energized-power-782147:10203220"
 
     // Croptopia
-    compileOnly "curse.maven:croptopia-415438:9636330"
+    compileOnly "curse.maven:croptopia-415438:10236587"
 
-    localRuntime "curse.maven:croptopia-415438:9636330"
-    localRuntime "curse.maven:epherolib-885449:8913865"
+    localRuntime "curse.maven:croptopia-415438:10236587"
+    localRuntime "curse.maven:epherolib-885449:10164063"
 
     // For more info...
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
-    localRuntime "mezz.jei:jei-26.3-neoforge:31.17.0.109"
+    localRuntime "mezz.jei:jei-26.4-neoforge:32.3.0.7"
     //localRuntime "me.shedaniel:RoughlyEnoughItems-neoforge:20.0.811"
     //localRuntime "dev.emi:emi-neoforge:1.1.18+1.21.1"
     //localRuntime "curse.maven:advanced-loot-info-1205426:8006703"
@@ -227,9 +227,9 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 publishMods {
-    displayName = "Energized Power - CT - " + "26.3.x" + " - v" + project.mod_version.split("\\+")[0] + " [NeoForge]"
+    displayName = "Energized Power - CT - " + "26.4.x" + " - v" + project.mod_version.split("\\+")[0] + " [NeoForge]"
     changelog = new File("CHANGELOG.md").exists()?new File("CHANGELOG.md").getText("UTF-8"):""
-    type = STABLE
+    type = BETA //TODO change to "stable" if NeoForge is no longer in beta
     file = jar.archiveFile
     modLoaders.add("neoforge")
 
@@ -239,7 +239,7 @@ publishMods {
         curseforge {
             accessToken = getProperty('CURSEFORGE_TOKEN') as String
             projectId = "1536638"
-            minecraftVersionList("26.3")
+            minecraftVersionList("26.4")
             requires("energized-power", "croptopia")
             client = true
             server = true
