@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
     id 'maven-publish'
     id "me.modmuss50.mod-publish-plugin" version "2.0.0-beta.2"
 }
@@ -81,20 +81,20 @@ dependencies {
     }
 
     // Energized Power dependency
-    compileOnlyApi "curse.maven:energized-power-782147:9656940"
+    compileOnlyApi "curse.maven:energized-power-782147:10145389"
 
-    localRuntime "curse.maven:energized-power-782147:9656940"
+    localRuntime "curse.maven:energized-power-782147:10145389"
 
     // Croptopia
-    compileOnly "curse.maven:croptopia-415438:9413830"
+    compileOnly "curse.maven:croptopia-415438:10236593"
 
-    localRuntime "curse.maven:croptopia-415438:9413830"
-    localRuntime "curse.maven:epherolib-885449:8913898"
+    localRuntime "curse.maven:croptopia-415438:10236593"
+    localRuntime "curse.maven:epherolib-885449:10164058"
 
     // For more info...
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
-    localRuntime "mezz.jei:jei-26.3-fabric:31.17.0.109"
+    localRuntime "mezz.jei:jei-26.4-fabric:32.3.0.7"
     //localRuntime "me.shedaniel:RoughlyEnoughItems-neoforge:20.0.811"
     //localRuntime "dev.emi:emi-neoforge:1.1.18+1.21.1"
     //localRuntime "curse.maven:advanced-loot-info-1205426:8006705"
@@ -154,7 +154,7 @@ publishing {
 }
 
 publishMods {
-    displayName = "Energized Power - CT - " + "26.3.x" + " - v" + project.mod_version.split("\\+")[0] + " [Fabric]"
+    displayName = "Energized Power - CT - " + "26.4.x" + " - v" + project.mod_version.split("\\+")[0] + " [Fabric]"
     changelog = new File("CHANGELOG.md").exists()?new File("CHANGELOG.md").getText("UTF-8"):""
     type = STABLE
     file = jar.archiveFile
@@ -166,7 +166,7 @@ publishMods {
         curseforge {
             accessToken = getProperty('CURSEFORGE_TOKEN') as String
             projectId = "1536638"
-            minecraftVersionList("26.3")
+            minecraftVersionList("26.4")
             requires("fabric-api", "energized-power", "croptopia")
             client = true
             server = true
