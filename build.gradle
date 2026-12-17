@@ -41,6 +41,13 @@ repositories {
         }
     }
 
+    maven {
+        url "https://maven.cassian.cc"
+        content {
+            includeGroupAndSubgroups("cc.cassian")
+        }
+    }
+
     flatDir {
         dir 'libs'
     }
@@ -89,10 +96,11 @@ dependencies {
     // For more info...
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
-    localRuntime "mezz.jei:jei-26.4-fabric:32.3.0.7"
+    //localRuntime "mezz.jei:jei-26.4-fabric:32.3.0.7"
     //localRuntime "me.shedaniel:RoughlyEnoughItems-neoforge:20.0.811"
     //localRuntime "dev.emi:emi-neoforge:1.1.18+1.21.1"
     //localRuntime "curse.maven:advanced-loot-info-1205426:8006705"
+    runtimeOnly "cc.cassian.rrv:reliable-recipe-viewer-fabric:9.0.4+26.4"
 }
 
 processResources {
@@ -161,7 +169,7 @@ publishMods {
         curseforge {
             accessToken = getProperty('CURSEFORGE_TOKEN') as String
             projectId = "1536638"
-            minecraftVersionList("26.4")
+            minecraftVersionList("26.4, 26.4.1")
             requires("fabric-api", "energized-power", "croptopia")
             client = true
             server = true
